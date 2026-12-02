@@ -457,8 +457,7 @@ void ampliar_tela(ALLEGRO_DISPLAY* janela) {
 }
 
 void alternar_tela_cheia(ALLEGRO_DISPLAY* janela) {
-    int cheia = al_get_display_flags(janela) & ALLEGRO_FULLSCREEN_WINDOW;
-    al_set_display_flag(janela, ALLEGRO_FULLSCREEN_WINDOW, !cheia);
+    al_toggle_display_flag(janela, ALLEGRO_FULLSCREEN_WINDOW, !(al_get_display_flags(janela) & ALLEGRO_FULLSCREEN_WINDOW));
 }
 
 int colide(float x1, float y1, float w1, float h1, float x2, float y2, float w2, float h2) {
@@ -1871,7 +1870,8 @@ int main() {
         printf("Erro ao criar janela ou timer\n");
         return -1;
     }
-    al_set_window_title(janela, "Elemental Adventure");
+    al_set_window_title(janela, "Elemental Adventure - 16:9");
+    al_set_display_flag(janela, ALLEGRO_FULLSCREEN_WINDOW, true);
 
     int flags_antigas = al_get_new_bitmap_flags();
     al_set_new_bitmap_flags(flags_antigas | ALLEGRO_MIN_LINEAR | ALLEGRO_MAG_LINEAR);
